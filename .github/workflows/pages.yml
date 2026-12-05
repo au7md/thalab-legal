@@ -20,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install SVG rasteriser
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+
       - name: Cache downloaded SVGs
         uses: actions/cache@v4
         with:

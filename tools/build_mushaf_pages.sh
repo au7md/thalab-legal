@@ -21,8 +21,16 @@ BASE="https://cdn.quran.ws/svg/pages/${VERSION}/${EDITION}"
 SVG_DIR="work/svg"
 PAGES="${MUSHAF_PAGES:-1-604}"
 
-MAGICK="magick"
-command -v magick >/dev/null 2>&1 || MAGICK="convert"
+# Rasteriser: rsvg-convert + cwebp when present (GitHub runners), else ImageMagick.
+RSVG=""
+if command -v rsvg-convert >/dev/null 2>&1 && command -v cwebp >/dev/null 2>&1; then
+  RSVG="yes"
+fi
+MAGICK=""
+if [ -z "$RSVG" ]; then
+  MAGICK="magick"
+  command -v magick >/dev/null 2>&1 || MAGICK="convert"
+fi
 
 mkdir -p "$OUT" "$SVG_DIR"
 
@@ -44,7 +52,14 @@ while [ "$p" -le "$last" ]; do
     fi
     mv "$svg.part" "$svg"
   fi
-  if ! "$MAGICK" -background white -density 300 "$svg" -resize "${WIDTH}x" -quality "$QUALITY" "$OUT/page_$n.webp"; then
+  if [ -n "$RSVG" ]; then
+    if ! rsvg-convert -w "$WIDTH" -b white -o "$OUT/page_$n.png" "$svg" \
+      || ! cwebp -quiet -q "$QUALITY" -m 4 "$OUT/page_$n.png" -o "$OUT/page_$n.webp"; then
+      echo "rasterise failed: page $n"
+      failed=1
+    fi
+    rm -f "$OUT/page_$n.png"
+  elif ! "$MAGICK" -background white -density 300 "$svg" -resize "${WIDTH}x" -quality "$QUALITY" "$OUT/page_$n.webp"; then
     echo "rasterise failed: page $n"
     failed=1
   fi

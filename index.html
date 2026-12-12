@@ -52,7 +52,8 @@
 
 <h2>حفظ البيانات وحذفها</h2>
 <p>كل بياناتك (المواقيت، الإعدادات، التسجيلات، الملفات) محفوظة على جهازك. لحذفها: امسح بيانات التطبيق من إعدادات أندرويد أو أزل التطبيق.</p>
-<p>النسخ الاحتياطي التلقائي لأندرويد معطّل في التطبيق، فلا تُنسخ بياناته إلى خدمات Google.</p>
+<p>النسخ الاحتياطي التلقائي لأندرويد معطّل في التطبيق، فلا تُنسخ بياناته إلى خدمات Google، وبيانات التطبيق مستثناة أيضًا من النقل المباشر بين الأجهزة؛ طريق الترحيل المقصود هو النسخة الاحتياطية داخل التطبيق فقط.</p>
+<p>النسخة الاحتياطية التي تصنعها من داخل التطبيق <strong>غير مشفّرة</strong>، وقد تحوي موقعك وتاريخ ميلادك، فعاملها كملف حساس ولا تشاركها. وهي لا تحوي محتوى الخزنة ولا كبسولاتها الزمنية. تنبيه: نسخ احتياطية قديمة صُنعت قبل أول فتح للخزنة في إصدارات سابقة قد تحوي محتوى كبسولات بنص صريح، فاحذف أي نسخة قديمة من أي مكان شاركتها فيه واصنع نسخة جديدة.</p>
 <p>محتوى خزنة الثعلب (الملاحظات السرية وكبسولات الزمن) محفوظ <strong>مشفّراً</strong> على جهازك بمعيار AES-256-GCM، والمفتاح مشتق من رقم الخزنة (PBKDF2-HMAC-SHA256) ولا يخرج من الجهاز؛ لا يستطيع المطوّر فتحه، ونسيان الرقم يعني عدم إمكانية استرجاع المحتوى.</p>
 
 <h2>الأطفال</h2>
@@ -100,7 +101,8 @@
 
 <h2>Storage and deletion</h2>
 <p>All your data (prayer times, settings, recordings, files) is stored on your device. To delete it, clear the app's data in Android settings or uninstall the app.</p>
-<p>Android's automatic backup is turned off in the app, so its data is not copied to Google services.</p>
+<p>Android's automatic backup is turned off in the app, so its data is not copied to Google services, and the app's data is also excluded from direct device-to-device transfer; the intended migration path is the in-app backup only.</p>
+<p>The backup you create inside the app is <strong>not encrypted</strong> and may contain your location and your date of birth, so treat it as a sensitive file and do not share it. It does not contain vault content or its time capsules. Note: old backups created before the vault was first opened in earlier versions may contain capsule content in plain text, so delete any old backup from anywhere you shared it and make a fresh one.</p>
 <p>Thalab's vault contents (secret notes and time capsules) are stored <strong>encrypted</strong> on your device with AES-256-GCM. The key is derived from your vault PIN (PBKDF2-HMAC-SHA256) and never leaves the device, so the developer cannot read it; if the PIN is forgotten, the content cannot be recovered.</p>
 
 <h2>Children</h2>

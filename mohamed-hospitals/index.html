@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>المستشفيات في بني سويف</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{font-family:Tahoma,Arial;background:#fdf6e3;margin:20px;line-height:1.9}
+h1{color:darkgreen;font-size:24px}
+h2{color:#555;font-size:19px;border-bottom:1px solid #999}
+table{border-collapse:collapse;background:white}
+td,th{border:1px solid #888;padding:4px 8px;font-size:14px}
+#map{height:420px;border:2px solid #666}
+.small{font-size:13px;color:#444}
+</style>
+</head>
+<body>
+<h1>مستشفيات مدينة بني سويف على الخريطة</h1>
+<p>إعداد: محمد أحمد عطا أحمد</p>
+<p>الصفحة دي فيها تجميع لأهم المستشفيات والمراكز الصحية اللي موجودة جوه مدينة بني سويف، جمعت أماكنها وحطيتها على خريطة، وكتبت جنب كل واحدة شوية بيانات. الأرقام اللي تحت دي أرقام تقريبية للتدريب بس مش أرقام رسمية.</p>
+
+<h2>البيانات اللي جمعتها</h2>
+<table>
+<tr><th>الاسم</th><th>النوع</th><th>القطاع</th><th>الأسرة</th><th>الأطباء</th></tr>
+<tr><td>مستشفى بني سويف العام</td><td>مستشفى عام</td><td>حكومي</td><td>315</td><td>210</td></tr>
+<tr><td>مستشفى الجامعة</td><td>مستشفى جامعي</td><td>جامعي</td><td>450</td><td>320</td></tr>
+<tr><td>مستشفى التأمين الصحي ببني سويف</td><td>مستشفى تأمين صحي</td><td>تأمين صحي</td><td>180</td><td>130</td></tr>
+<tr><td>عيادة بني سويف الشاملة - التأمين الصحي</td><td>عيادة شاملة</td><td>تأمين صحي</td><td>0</td><td>45</td></tr>
+<tr><td>مستشفى بني سويف للصحة النفسية وعلاج الإدمان</td><td>مستشفى تخصصي</td><td>حكومي</td><td>150</td><td>40</td></tr>
+<tr><td>مستشفى الدعوة</td><td>مستشفى</td><td>غير محدد</td><td>90</td><td>65</td></tr>
+<tr><td>مستشفى الزهراء</td><td>مستشفى</td><td>غير محدد</td><td>70</td><td>50</td></tr>
+<tr><td>مركز الرواد التخصصي للعيون</td><td>مركز عيون تخصصي</td><td>خاص</td><td>20</td><td>25</td></tr>
+<tr><td>مستشفى برج الجزيرة</td><td>مستشفى</td><td>خاص</td><td>60</td><td>45</td></tr>
+<tr><td>مستشفى سانت تريز</td><td>مستشفى</td><td>خاص</td><td>55</td><td>40</td></tr>
+<tr><td>مستشفى الهلال الأحمر</td><td>مستشفى</td><td>غير محدد</td><td>65</td><td>42</td></tr>
+<tr><td>مركز الحياة الطبي المتكامل</td><td>مركز طبي</td><td>غير محدد</td><td>35</td><td>55</td></tr>
+<tr><td>عيادات مستشفى آدم الدولي - فرع بني سويف</td><td>عيادات تخصصية</td><td>خاص</td><td>5</td><td>18</td></tr>
+</table>
+<p class="small">ملحوظة: عيادة التأمين الشاملة مفيهاش أسرة لأنها عيادات خارجية.</p>
+
+<h2>الخريطة</h2>
+<p>دي خريطة قمر صناعي وعليها النقط الحمرا هي أماكن المستشفيات، وكل ما النقطة تكبر يبقى عدد الأسرة أكبر. دوس على أي نقطة هيطلعلك اسمها وبياناتها.</p>
+<div id="map"></div>
+
+<h2>شوية أرقام</h2>
+<ul>
+<li>عدد المنشآت اللي في الشغل: 13 منشأة</li>
+<li>إجمالي الأسرة حوالي 1495 سرير (تقديري)</li>
+<li>إجمالي الأطباء حوالي 1085 طبيب (تقديري)</li>
+<li>إجمالي التمريض حوالي 1847 (تقديري)</li>
+<li>التوزيع حسب القطاع: حكومي 2، جامعي 1، تأمين صحي 2، غير محدد 4، خاص 4</li>
+</ul>
+<p>عدد الأسرة في كل منشأة:</p>
+<div>مستشفى الجامعة (450)<div style='background:#c0392b;height:14px;width:100%'></div></div>
+<div>مستشفى بني سويف العام (315)<div style='background:#c0392b;height:14px;width:70%'></div></div>
+<div>مستشفى التأمين الصحي ببني سويف (180)<div style='background:#c0392b;height:14px;width:40%'></div></div>
+<div>مستشفى بني سويف للصحة النفسية وعلاج الإدمان (150)<div style='background:#c0392b;height:14px;width:33%'></div></div>
+<div>مستشفى الدعوة (90)<div style='background:#c0392b;height:14px;width:20%'></div></div>
+<div>مستشفى الزهراء (70)<div style='background:#c0392b;height:14px;width:15%'></div></div>
+<div>مستشفى الهلال الأحمر (65)<div style='background:#c0392b;height:14px;width:14%'></div></div>
+<div>مستشفى برج الجزيرة (60)<div style='background:#c0392b;height:14px;width:13%'></div></div>
+<div>مستشفى سانت تريز (55)<div style='background:#c0392b;height:14px;width:12%'></div></div>
+<div>مركز الحياة الطبي المتكامل (35)<div style='background:#c0392b;height:14px;width:7%'></div></div>
+<div>مركز الرواد التخصصي للعيون (20)<div style='background:#c0392b;height:14px;width:4%'></div></div>
+<div>عيادات مستشفى آدم الدولي - فرع بني سويف (5)<div style='background:#c0392b;height:14px;width:1%'></div></div>
+<div>عيادة بني سويف الشاملة - التأمين الصحي (0)<div style='background:#c0392b;height:14px;width:1%'></div></div>
+
+
+<h2>ملاحظات من الشغل</h2>
+<p>أكبر مكان فيهم هو مستشفى الجامعة وبعده المستشفى العام، ودول شايلين الشغل الأكبر في المدينة. أغلب المنشآت متجمعة حوالين وسط البلد والكورنيش، وده بيخلي الوصول ليها سهل نسبيا من أي حتة في المدينة.</p>
+<p>فيه منشآت خاصة صغيرة منتشرة بين الأحياء، دي أسرة بتاعتها قليلة بس بتخدم المناطق اللي حواليها. ومركز العيون وعيادات آدم دي أماكن تخصصية فطبيعي أرقامها تبقى صغيرة.</p>
+<p>في الآخر الشغل ده تدريب على تجميع البيانات ورسمها على خريطة، والأرقام تقديرية ومش من مصدر رسمي.</p>
+
+<h2>ملفات البيانات</h2>
+<p>
+<a href="#" onclick="dl();return false;">تحميل الشيب فايل (zip)</a><br>
+<a href="https://raw.githubusercontent.com/au7md/thalab-legal/main/mohamed-hospitals/beni_suef_hospitals.csv">تحميل ملف البيانات CSV</a>
+</p>
+<p class="small">محمد أحمد عطا أحمد - الفرقة الرابعة مساحة ونظم معلومات جغرافية</p>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map=L.map('map').setView([29.073,31.099],13);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}').addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}').addTo(map);
+var pts=[["مستشفى بني سويف العام", "مستشفى عام", "حكومي", 315, 210, 29.06407, 31.10316], ["مستشفى الجامعة", "مستشفى جامعي", "جامعي", 450, 320, 29.08019, 31.10536], ["مستشفى التأمين الصحي ببني سويف", "مستشفى تأمين صحي", "تأمين صحي", 180, 130, 29.07415, 31.11509], ["عيادة بني سويف الشاملة - التأمين الصحي", "عيادة شاملة", "تأمين صحي", 0, 45, 29.07688, 31.08895], ["مستشفى بني سويف للصحة النفسية وعلاج الإدمان", "مستشفى تخصصي", "حكومي", 150, 40, 29.06504, 31.10331], ["مستشفى الدعوة", "مستشفى", "غير محدد", 90, 65, 29.06992, 31.08565], ["مستشفى الزهراء", "مستشفى", "غير محدد", 70, 50, 29.07174, 31.09767], ["مركز الرواد التخصصي للعيون", "مركز عيون تخصصي", "خاص", 20, 25, 29.0814, 31.07951], ["مستشفى برج الجزيرة", "مستشفى", "خاص", 60, 45, 29.075824, 31.105126], ["مستشفى سانت تريز", "مستشفى", "خاص", 55, 40, 29.075996, 31.100612], ["مستشفى الهلال الأحمر", "مستشفى", "غير محدد", 65, 42, 29.071599, 31.096834], ["مركز الحياة الطبي المتكامل", "مركز طبي", "غير محدد", 35, 55, 29.070422, 31.098161], ["عيادات مستشفى آدم الدولي - فرع بني سويف", "عيادات تخصصية", "خاص", 5, 18, 29.076471, 31.096833]];
+pts.forEach(function(p){
+  var r=5+Math.sqrt(p[3])*0.9;
+  L.circleMarker([p[5],p[6]],{radius:r,color:'white',weight:1,fillColor:'red',fillOpacity:0.85})
+   .addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[1]+' - '+p[2]+'<br>الأسرة: '+p[3]+' (تقديري)<br>الأطباء: '+p[4]+' (تقديري)');
+});
+function dl(){
+var b=atob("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");var a=new Uint8Array(b.length);
+for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+var u=URL.createObjectURL(new Blob([a],{type:'application/zip'}));
+var l=document.createElement('a');l.href=u;l.download='beni_suef_hospitals.zip';l.click();
+}
+</script>
+</body>
+</html>

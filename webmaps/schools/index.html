@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خريطة المؤسسات التعليمية في مدينة بني سويف</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#1f5fa8;color:#fff;padding:18px 22px}h1{margin:0 0 6px;font-size:24px}
+.name{font-size:17px;opacity:.95}.wrap{max-width:1100px;margin:16px auto;padding:0 14px}
+#map{height:560px;border:1px solid #c9d3dd;border-radius:8px}
+.cards{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.card{background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:12px 18px;text-align:center;flex:1;min-width:140px}
+.card b{font-size:26px;color:#1f5fa8;display:block}.note{background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:12px 16px;line-height:1.9}
+a.btn{display:inline-block;background:#1f5fa8;color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;margin:4px}
+.legend{background:#fff;padding:8px 12px;border-radius:6px;line-height:1.9;font-size:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:6px;vertical-align:middle}
+footer{text-align:center;color:#666;padding:16px;font-size:14px}</style></head><body>
+<header><h1>خريطة المؤسسات التعليمية في مدينة بني سويف</h1><div class="name">إعداد: أحمد محمد أحمد محمد محمود</div></header>
+<div class="wrap">
+<div class="cards"><div class="card"><b>15</b>مؤسسة تعليمية</div><div class="card"><b>49,740</b>طالب (تقديري)</div><div class="card"><b>1,884</b>معلم وعضو هيئة تدريس (تقديري)</div><div class="card"><b>8</b>جامعي / 7 مدارس</div></div>
+<div id="map"></div>
+<div class="note"><p>الخريطة فيها أماكن عدد من الكليات والمدارس داخل مدينة بني سويف، والنقط ملونة حسب المرحلة. دوس على أي نقطة عشان تشوف بياناتها.</p>
+<p>الأعداد اللي في الخريطة (طلاب ومعلمين وفصول) أرقام تقديرية للتدريب على الشغل، مش إحصائيات رسمية.</p>
+<p><a class="btn" href="beni_suef_schools.zip">تحميل الداتا (Shapefile)</a> <a class="btn" href="beni_suef_schools.csv">تحميل الداتا (CSV)</a></p></div>
+</div><footer>مشروع نظم معلومات جغرافية — مدينة بني سويف</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var data=[{"ID": "1", "NAME_AR": "جامعة النهضة ببني سويف", "NAME_EN": "Nahda University in Beni Suef", "TYPE_AR": "جامعة خاصة", "STAGE": "جامعي", "STUDENTS": "8500", "TEACHERS": "420", "CLASSES": "140", "EST_YEAR": "", "STU_TEACH": "20.2", "LAT": "29.04921", "LON": "31.11803", "OSM_ID": "way/770255115"}, {"ID": "2", "NAME_AR": "كلية الآداب - جامعة بني سويف", "NAME_EN": "Faculty of Arts, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "7200", "TEACHERS": "210", "CLASSES": "65", "EST_YEAR": "", "STU_TEACH": "34.3", "LAT": "29.08095", "LON": "31.10032", "OSM_ID": "node/8218005225"}, {"ID": "3", "NAME_AR": "كلية التجارة - جامعة بني سويف", "NAME_EN": "Faculty of Commerce, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "9800", "TEACHERS": "190", "CLASSES": "58", "EST_YEAR": "", "STU_TEACH": "51.6", "LAT": "29.08135", "LON": "31.10164", "OSM_ID": "node/8218005219"}, {"ID": "4", "NAME_AR": "كلية الحقوق - جامعة بني سويف", "NAME_EN": "Faculty of Law, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "8600", "TEACHERS": "150", "CLASSES": "48", "EST_YEAR": "", "STU_TEACH": "57.3", "LAT": "29.08242", "LON": "31.10097", "OSM_ID": "node/8218005220"}, {"ID": "5", "NAME_AR": "كلية العلوم - جامعة بني سويف", "NAME_EN": "Faculty of Science, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "3400", "TEACHERS": "260", "CLASSES": "72", "EST_YEAR": "", "STU_TEACH": "13.1", "LAT": "29.08154", "LON": "31.09952", "OSM_ID": "node/8218005224"}, {"ID": "6", "NAME_AR": "كلية الإعلام - جامعة بني سويف", "NAME_EN": "Faculty of Mass Communication, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "2100", "TEACHERS": "85", "CLASSES": "30", "EST_YEAR": "", "STU_TEACH": "24.7", "LAT": "29.08146", "LON": "31.10035", "OSM_ID": "node/8218005222"}, {"ID": "7", "NAME_AR": "كلية التمريض - جامعة بني سويف", "NAME_EN": "Faculty of Nursing, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "2600", "TEACHERS": "140", "CLASSES": "36", "EST_YEAR": "", "STU_TEACH": "18.6", "LAT": "29.03346", "LON": "31.12463", "OSM_ID": "node/8807355517"}, {"ID": "8", "NAME_AR": "كلية الدراسات الإسلامية بنات", "NAME_EN": "Faculty of Islamic Studies for Girls", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "1900", "TEACHERS": "95", "CLASSES": "28", "EST_YEAR": "", "STU_TEACH": "20.0", "LAT": "29.02914", "LON": "31.11429", "OSM_ID": "node/12463348501"}, {"ID": "9", "NAME_AR": "مدارس الدعوة الإسلامية", "NAME_EN": "Al-Daawa Islamic Schools", "TYPE_AR": "مدرسة", "STAGE": "مراحل متعددة", "STUDENTS": "1450", "TEACHERS": "88", "CLASSES": "42", "EST_YEAR": "", "STU_TEACH": "16.5", "LAT": "29.06416", "LON": "31.10158", "OSM_ID": "way/1006062616"}, {"ID": "10", "NAME_AR": "مدرسة الثانوية العسكرية", "NAME_EN": "Military Secondary School", "TYPE_AR": "مدرسة", "STAGE": "ثانوي", "STUDENTS": "980", "TEACHERS": "64", "CLASSES": "27", "EST_YEAR": "", "STU_TEACH": "15.3", "LAT": "29.06538", "LON": "31.09909", "OSM_ID": "way/1006062617"}, {"ID": "11", "NAME_AR": "مدرسة طه حسين الابتدائية", "NAME_EN": "Taha Hussein Primary School", "TYPE_AR": "مدرسة", "STAGE": "ابتدائي", "STUDENTS": "760", "TEACHERS": "38", "CLASSES": "21", "EST_YEAR": "", "STU_TEACH": "20.0", "LAT": "29.06707", "LON": "31.10086", "OSM_ID": "way/1006062633"}, {"ID": "12", "NAME_AR": "مدرسة شجرة الدر", "NAME_EN": "Shagaret El-Dor School", "TYPE_AR": "مدرسة", "STAGE": "تعليم مدرسي", "STUDENTS": "640", "TEACHERS": "34", "CLASSES": "19", "EST_YEAR": "", "STU_TEACH": "18.8", "LAT": "29.08246", "LON": "31.08967", "OSM_ID": "way/1006062637"}, {"ID": "13", "NAME_AR": "مدرسة الشعب", "NAME_EN": "Al-Shaab School", "TYPE_AR": "مدرسة", "STAGE": "تعليم مدرسي", "STUDENTS": "820", "TEACHERS": "41", "CLASSES": "23", "EST_YEAR": "", "STU_TEACH": "20.0", "LAT": "29.08083", "LON": "31.08935", "OSM_ID": "node/4487356490"}, {"ID": "14", "NAME_AR": "مدرسة هابي هوم", "NAME_EN": "Happy Home School", "TYPE_AR": "مدرسة", "STAGE": "تعليم مدرسي", "STUDENTS": "430", "TEACHERS": "36", "CLASSES": "18", "EST_YEAR": "", "STU_TEACH": "11.9", "LAT": "29.08049", "LON": "31.08801", "OSM_ID": "node/4487410290"}, {"ID": "15", "NAME_AR": "مدرسة الشروق", "NAME_EN": "Al-Shorouk School", "TYPE_AR": "مدرسة", "STAGE": "تعليم مدرسي", "STUDENTS": "560", "TEACHERS": "33", "CLASSES": "17", "EST_YEAR": "", "STU_TEACH": "17.0", "LAT": "29.03116", "LON": "31.11736", "OSM_ID": "node/12463345101"}];
+var colors={'جامعي':'#1f5fa8','ثانوي':'#d9534f','ابتدائي':'#5cb85c','مراحل متعددة':'#f0ad4e','تعليم مدرسي':'#7b5ea7'};
+var map=L.map('map').setView([29.062,31.103],13);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+var pts=[];
+data.forEach(function(r){
+ var m=L.circleMarker([+r.LAT,+r.LON],{radius:9,color:'#fff',weight:2,fillColor:colors[r.STAGE]||'#333',fillOpacity:.9}).addTo(map);
+ m.bindPopup('<b>'+r.NAME_AR+'</b><br>النوع: '+r.TYPE_AR+'<br>المرحلة: '+r.STAGE+'<br>عدد الطلاب تقديري: '+r.STUDENTS+'<br>عدد المعلمين تقديري: '+r.TEACHERS+'<br>عدد الفصول: '+r.CLASSES+'<br>طالب لكل معلم: '+r.STU_TEACH);
+ pts.push([+r.LAT,+r.LON]);
+});
+map.fitBounds(pts,{padding:[30,30]});
+var legend=L.control({position:'bottomleft'});
+legend.onAdd=function(){var d=L.DomUtil.create('div','legend');var t='<b>المرحلة</b><br>';for(var k in colors){t+='<span class="dot" style="background:'+colors[k]+'"></span>'+k+'<br>';}d.innerHTML=t;return d;};
+legend.addTo(map);
+</script></body></html>

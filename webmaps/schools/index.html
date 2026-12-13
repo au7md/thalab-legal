@@ -18,7 +18,7 @@ footer{text-align:center;color:#666;padding:16px;font-size:14px}</style></head><
 <div id="map"></div>
 <div class="note"><p>الخريطة فيها أماكن عدد من الكليات والمدارس داخل مدينة بني سويف، والنقط ملونة حسب المرحلة. دوس على أي نقطة عشان تشوف بياناتها.</p>
 <p>الأعداد اللي في الخريطة (طلاب ومعلمين وفصول) أرقام تقديرية للتدريب على الشغل، مش إحصائيات رسمية.</p>
-<p><a class="btn" href="beni_suef_schools.zip">تحميل الداتا (Shapefile)</a> <a class="btn" href="beni_suef_schools.csv">تحميل الداتا (CSV)</a></p></div>
+<p><a class="btn" href="#" onclick="dl('beni_suef_schools.zip');return false;">تحميل الداتا (Shapefile)</a> <a class="btn" href="beni_suef_schools.csv">تحميل الداتا (CSV)</a></p></div>
 </div><footer>مشروع نظم معلومات جغرافية — مدينة بني سويف</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -36,4 +36,4 @@ map.fitBounds(pts,{padding:[30,30]});
 var legend=L.control({position:'bottomleft'});
 legend.onAdd=function(){var d=L.DomUtil.create('div','legend');var t='<b>المرحلة</b><br>';for(var k in colors){t+='<span class="dot" style="background:'+colors[k]+'"></span>'+k+'<br>';}d.innerHTML=t;return d;};
 legend.addTo(map);
-</script></body></html>
+</script><script>function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}</script></body></html>

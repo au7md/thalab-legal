@@ -18,7 +18,7 @@ footer{text-align:center;color:#9aa3ad;padding:18px;font-size:14px}</style></hea
 <div id="map"></div>
 <div class="txt"><p>دي خريطة بأماكن المستشفيات والمراكز الصحية داخل مدينة بني سويف، وحجم النقطة على حسب عدد الأسرة، ولونها على حسب القطاع. دوس على أي نقطة عشان تشوف تفاصيل المنشأة.</p>
 <p>أعداد الأسرة والأطباء والتمريض أرقام تقديرية للتدريب، مش بيانات رسمية من المنشآت.</p>
-<p><a class="btn" href="beni_suef_hospitals.zip">تحميل الشيب فايل</a> <a class="btn" href="beni_suef_hospitals.csv">تحميل ملف CSV</a></p></div>
+<p><a class="btn" href="#" onclick="dl('beni_suef_hospitals.zip');return false;">تحميل الشيب فايل</a> <a class="btn" href="beni_suef_hospitals.csv">تحميل ملف CSV</a></p></div>
 </div><footer>مشروع نظم معلومات جغرافية — المنشآت الصحية بمدينة بني سويف</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -38,4 +38,4 @@ map.fitBounds(pts,{padding:[30,30]});
 var legend=L.control({position:'bottomleft'});
 legend.onAdd=function(){var d=L.DomUtil.create('div','legend');var t='<b>القطاع</b><br>';for(var k in colors){t+='<span class="dot" style="background:'+colors[k]+'"></span>'+k+'<br>';}d.innerHTML=t;return d;};
 legend.addTo(map);
-</script></body></html>
+</script><script>function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}</script></body></html>

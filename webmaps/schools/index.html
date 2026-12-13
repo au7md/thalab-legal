@@ -1,70 +1,79 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خريطة المؤسسات التعليمية في مدينة بني سويف</title>
+<title>المدارس والكليات في بني سويف</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
-header{background:#1f5fa8;color:#fff;padding:18px 22px}h1{margin:0 0 6px;font-size:24px}
-.name{font-size:17px;opacity:.95}.wrap{max-width:1100px;margin:16px auto;padding:0 14px}
-#map{height:560px;border:1px solid #c9d3dd;border-radius:8px}
-.cards{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.card{background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:12px 18px;text-align:center;flex:1;min-width:140px}
-.card b{font-size:26px;color:#1f5fa8;display:block}.note{background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:12px 16px;line-height:1.9}
-a.btn{display:inline-block;background:#1f5fa8;color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;margin:4px}
-.legend{background:#fff;padding:8px 12px;border-radius:6px;line-height:1.9;font-size:14px}
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:6px;vertical-align:middle}
-footer{text-align:center;color:#666;padding:16px;font-size:14px}</style></head><body>
-<header><h1>خريطة المؤسسات التعليمية في مدينة بني سويف</h1><div class="name">إعداد: أحمد محمد أحمد محمد محمود</div></header>
-<div class="wrap">
-<div class="cards"><div class="card"><b>15</b>مؤسسة تعليمية</div><div class="card"><b>49,740</b>طالب (تقديري)</div><div class="card"><b>1,884</b>معلم وعضو هيئة تدريس (تقديري)</div><div class="card"><b>8</b>جامعي / 7 مدارس</div></div>
+<style>
+body{font-family:Arial,Tahoma;background:#eef1f4;margin:0;color:#222}
+#all{max-width:980px;margin:auto;background:white;padding:18px 22px 30px}
+h1{text-align:center;font-size:25px;color:#17365d;margin:8px 0 2px}
+#name{text-align:center;color:#555;margin-bottom:14px}
+h2{font-size:19px;color:#17365d;background:#dbe5f1;padding:5px 9px}
+p,li{line-height:1.9}
+#map{height:500px;border:1px solid #999}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #bbb;padding:5px 7px;text-align:right}
+th{background:#17365d;color:white}
+.pie{width:190px;height:190px;border-radius:50%;margin:10px auto;background:conic-gradient(#2f5597 0 53%,#806000 53% 80%,#c55a11 80% 87%,#548235 87% 93%,#7030a0 93% 100%)}
+.small{font-size:13px;color:#555}
+a{color:#17365d}
+.legend{background:white;padding:6px 10px;border:1px solid #999;line-height:1.8;font-size:13px}
+</style>
+</head>
+<body>
+<div id="all">
+<h1>المدارس والكليات داخل مدينة بني سويف</h1>
+<div id="name">أحمد محمد أحمد محمد محمود<br>الفرقة الرابعة مساحة ونظم معلومات جغرافية</div>
+
+<p>الشغل ده عبارة عن خريطة لعدد من الكليات والمدارس اللي موجودة في مدينة بني سويف. جمعت 15 مكان وحطيت كل مكان نقطة على الخريطة، ولما تدوس على النقطة بيظهر اسم المكان وبياناته. أعداد الطلاب والمدرسين اللي مكتوبة أعداد تقديرية للتدريب فقط ومش أرقام رسمية.</p>
+
+<h2>أولا: الخريطة</h2>
 <div id="map"></div>
+<p class="small">النقط الزرقا كليات وجامعات، وباقي الألوان للمدارس حسب المرحلة. الخريطة خريطة شوارع عادية عشان يبان مكان كل مؤسسة بالنسبة للشوارع اللي حواليها.</p>
 
-<h2 style="color:#1f5fa8;margin:22px 0 4px">لوحة المعلومات</h2>
-<p style="margin:0 0 10px;line-height:1.9">دي الأرقام مجمعة من نفس الداتا اللي على الخريطة. الأعداد تقديرية للتدريب.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap">
-<div style="flex:1;min-width:280px;background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:14px">
-<h3 style="margin:0 0 10px;font-size:16px">المؤسسات حسب المرحلة</h3>
-<canvas id="pie" height="240"></canvas></div>
-<div style="flex:2;min-width:320px;background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:14px">
-<h3 style="margin:0 0 10px;font-size:16px">عدد الطلاب في كل مؤسسة (تقديري)</h3>
-<canvas id="bars" height="340"></canvas></div></div>
+<h2>ثانيا: الأرقام</h2>
+<p>إجمالي الأماكن اللي في الشغل 15 مكان، منهم 8 جامعي و7 مدارس. مجموع الطلاب التقديري 49740 طالب، ومجموع المعلمين وأعضاء هيئة التدريس 1884 تقريبا، يعني المتوسط حوالي 24 طالب لكل معلم.</p>
+<div class="pie"></div>
+<p style="text-align:center" class="small">توزيع الأماكن حسب المرحلة: جامعي 8، تعليم مدرسي 4، ومراحل متعددة 1، ثانوي 1، ابتدائي 1</p>
+<table>
+<tr><th>الاسم</th><th>المرحلة</th><th>الطلاب (تقديري)</th><th>المعلمين (تقديري)</th></tr>
+<tr><td>جامعة النهضة ببني سويف</td><td>جامعي</td><td>8500</td><td>420</td></tr><tr><td>كلية الآداب - جامعة بني سويف</td><td>جامعي</td><td>7200</td><td>210</td></tr><tr><td>كلية التجارة - جامعة بني سويف</td><td>جامعي</td><td>9800</td><td>190</td></tr><tr><td>كلية الحقوق - جامعة بني سويف</td><td>جامعي</td><td>8600</td><td>150</td></tr><tr><td>كلية العلوم - جامعة بني سويف</td><td>جامعي</td><td>3400</td><td>260</td></tr><tr><td>كلية الإعلام - جامعة بني سويف</td><td>جامعي</td><td>2100</td><td>85</td></tr><tr><td>كلية التمريض - جامعة بني سويف</td><td>جامعي</td><td>2600</td><td>140</td></tr><tr><td>كلية الدراسات الإسلامية بنات</td><td>جامعي</td><td>1900</td><td>95</td></tr><tr><td>مدارس الدعوة الإسلامية</td><td>مراحل متعددة</td><td>1450</td><td>88</td></tr><tr><td>مدرسة الثانوية العسكرية</td><td>ثانوي</td><td>980</td><td>64</td></tr><tr><td>مدرسة طه حسين الابتدائية</td><td>ابتدائي</td><td>760</td><td>38</td></tr><tr><td>مدرسة شجرة الدر</td><td>تعليم مدرسي</td><td>640</td><td>34</td></tr><tr><td>مدرسة الشعب</td><td>تعليم مدرسي</td><td>820</td><td>41</td></tr><tr><td>مدرسة هابي هوم</td><td>تعليم مدرسي</td><td>430</td><td>36</td></tr><tr><td>مدرسة الشروق</td><td>تعليم مدرسي</td><td>560</td><td>33</td></tr>
+</table>
 
-<h2 style="color:#1f5fa8;margin:26px 0 4px">التعليم في بني سويف على الخريطة</h2>
-<div class="note">
-<h3>مقدمة</h3>
-<p>جمعت في المشروع ده أماكن 15 مؤسسة تعليمية جوه مدينة بني سويف، 8 جامعية و7 مدارس، وحطيت كل واحدة نقطة على الخريطة اللي فوق. أسماء الأماكن ومواقعها من OpenStreetMap، وأعداد الطلاب والمعلمين أرقام تقديرية حطيتها للتدريب.</p>
-<h3>الكليات متجمعة فين</h3>
-<p>أغلب كليات جامعة بني سويف قريبة من بعض شمال المدينة ناحية الكورنيش: الآداب والتجارة والحقوق والعلوم والإعلام. عشان كده النقط الزرقا باينة متزاحمة في الحتة دي من الخريطة.</p>
-<h3>باقي الجامعي والمدارس</h3>
-<p>جامعة النهضة وكلية التمريض وكلية الدراسات الإسلامية بنات ناحية الجنوب. المدارس بقى منتشرة جوه الأحياء، زي مدارس الدعوة والثانوية العسكرية وطه حسين وشجرة الدر والشعب وهابي هوم والشروق، وده طبيعي لأن كل مدرسة بتخدم المنطقة اللي حواليها.</p>
-<h3>الأرقام</h3>
-<p>المجموع التقديري حوالي 49,740 طالب و1,884 معلم وعضو هيئة تدريس، يعني في حدود 24 طالب لكل معلم في المتوسط. أكبر أعداد طلاب في الكليات، خصوصًا التجارة والحقوق، والمدارس أعدادها أصغر بكتير. الرسمين اللي في لوحة المعلومات موضحين ده.</p>
-<h3>الخاتمة</h3>
-<p>اللي شفته من الخريطة إن التعليم الجامعي متركز في كام منطقة، والمدارس موزعة على الأحياء. لو الأرقام الرسمية بقت متاحة، الداتا تتحدث والخريطة واللوحة يفضلوا شغالين زي ما هما.</p>
-<p>المصادر: أسماء المؤسسات ومواقعها من OpenStreetMap. الأعداد تقديرية للتدريب ومش إحصائيات رسمية.<br>إعداد: أحمد محمد أحمد محمد محمود</p>
+<h2>ثالثا: ملاحظات سريعة</h2>
+<ol>
+<li>أغلب كليات جامعة بني سويف موجودة قريب من بعض في شمال المدينة، عشان كده النقط الزرقا متجمعة في منطقة واحدة تقريبا.</li>
+<li>جامعة النهضة وكلية التمريض والدراسات الإسلامية ناحية جنوب المدينة، وده مخلي التعليم الجامعي مش متركز في حتة واحدة بس.</li>
+<li>المدارس موزعة جوه الأحياء، وده باين من انتشار نقطها في الخريطة، وكل مدرسة بتخدم المنطقة القريبة منها.</li>
+<li>أكبر أعداد طلاب موجودة في كلية التجارة وبعدها الحقوق وجامعة النهضة، أما المدارس فأعدادها أقل بكتير.</li>
+</ol>
+<p>في النهاية الخريطة بتوضح أماكن المؤسسات التعليمية وتوزيعها في المدينة، والأرقام المستخدمة تقديرية للتدريب وممكن تتغير لو توفرت بيانات رسمية.</p>
+
+<h2>ملفات الشغل</h2>
+<p>تحميل البيانات:
+<a href="#" onclick="dl('beni_suef_schools.zip');return false;">ملف الشيب فايل</a> |
+<a href="beni_suef_schools.csv">ملف الإكسيل CSV</a></p>
+<p class="small">أسماء الأماكن ومواقعها من OpenStreetMap.</p>
 </div>
-<div class="note"><p>الخريطة فيها أماكن عدد من الكليات والمدارس داخل مدينة بني سويف، والنقط ملونة حسب المرحلة. دوس على أي نقطة عشان تشوف بياناتها.</p>
-<p>الأعداد اللي في الخريطة (طلاب ومعلمين وفصول) أرقام تقديرية للتدريب على الشغل، مش إحصائيات رسمية.</p>
-<p><a class="btn" href="#" onclick="dl('beni_suef_schools.zip');return false;">تحميل الداتا (Shapefile)</a> <a class="btn" href="beni_suef_schools.csv">تحميل الداتا (CSV)</a></p></div>
-</div><footer>مشروع نظم معلومات جغرافية — مدينة بني سويف</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var data=[{"ID": "1", "NAME_AR": "جامعة النهضة ببني سويف", "NAME_EN": "Nahda University in Beni Suef", "TYPE_AR": "جامعة خاصة", "STAGE": "جامعي", "STUDENTS": "8500", "TEACHERS": "420", "CLASSES": "140", "EST_YEAR": "", "STU_TEACH": "20.2", "LAT": "29.04921", "LON": "31.11803", "OSM_ID": "way/770255115"}, {"ID": "2", "NAME_AR": "كلية الآداب - جامعة بني سويف", "NAME_EN": "Faculty of Arts, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "7200", "TEACHERS": "210", "CLASSES": "65", "EST_YEAR": "", "STU_TEACH": "34.3", "LAT": "29.08095", "LON": "31.10032", "OSM_ID": "node/8218005225"}, {"ID": "3", "NAME_AR": "كلية التجارة - جامعة بني سويف", "NAME_EN": "Faculty of Commerce, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "9800", "TEACHERS": "190", "CLASSES": "58", "EST_YEAR": "", "STU_TEACH": "51.6", "LAT": "29.08135", "LON": "31.10164", "OSM_ID": "node/8218005219"}, {"ID": "4", "NAME_AR": "كلية الحقوق - جامعة بني سويف", "NAME_EN": "Faculty of Law, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "8600", "TEACHERS": "150", "CLASSES": "48", "EST_YEAR": "", "STU_TEACH": "57.3", "LAT": "29.08242", "LON": "31.10097", "OSM_ID": "node/8218005220"}, {"ID": "5", "NAME_AR": "كلية العلوم - جامعة بني سويف", "NAME_EN": "Faculty of Science, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "3400", "TEACHERS": "260", "CLASSES": "72", "EST_YEAR": "", "STU_TEACH": "13.1", "LAT": "29.08154", "LON": "31.09952", "OSM_ID": "node/8218005224"}, {"ID": "6", "NAME_AR": "كلية الإعلام - جامعة بني سويف", "NAME_EN": "Faculty of Mass Communication, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "2100", "TEACHERS": "85", "CLASSES": "30", "EST_YEAR": "", "STU_TEACH": "24.7", "LAT": "29.08146", "LON": "31.10035", "OSM_ID": "node/8218005222"}, {"ID": "7", "NAME_AR": "كلية التمريض - جامعة بني سويف", "NAME_EN": "Faculty of Nursing, Beni Suef University", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "2600", "TEACHERS": "140", "CLASSES": "36", "EST_YEAR": "", "STU_TEACH": "18.6", "LAT": "29.03346", "LON": "31.12463", "OSM_ID": "node/8807355517"}, {"ID": "8", "NAME_AR": "كلية الدراسات الإسلامية بنات", "NAME_EN": "Faculty of Islamic Studies for Girls", "TYPE_AR": "كلية", "STAGE": "جامعي", "STUDENTS": "1900", "TEACHERS": "95", "CLASSES": "28", "EST_YEAR": "", "STU_TEACH": "20.0", "LAT": "29.02914", "LON": "31.11429", "OSM_ID": "node/12463348501"}, {"ID": "9", "NAME_AR": "مدارس الدعوة الإسلامية", "NAME_EN": "Al-Daawa Islamic Schools", "TYPE_AR": "مدرسة", "STAGE": "مراحل متعددة", "STUDENTS": "1450", "TEACHERS": "88", "CLASSES": "42", "EST_YEAR": "", "STU_TEACH": "16.5", "LAT": "29.06416", "LON": "31.10158", "OSM_ID": "way/1006062616"}, {"ID": "10", "NAME_AR": "مدرسة الثانوية العسكرية", "NAME_EN": "Military Secondary School", "TYPE_AR": "مدرسة", "STAGE": "ثانوي", "STUDENTS": "980", "TEACHERS": "64", "CLASSES": "27", "EST_YEAR": "", "STU_TEACH": "15.3", "LAT": "29.06538", "LON": "31.09909", "OSM_ID": "way/1006062617"}, {"ID": "11", "NAME_AR": "مدرسة طه حسين الابتدائية", "NAME_EN": "Taha Hussein Primary School", "TYPE_AR": "مدرسة", "STAGE": "ابتدائي", "STUDENTS": "760", "TEACHERS": "38", "CLASSES": "21", "EST_YEAR": "", "STU_TEACH": "20.0", "LAT": "29.06707", "LON": "31.10086", "OSM_ID": "way/1006062633"}, {"ID": "12", "NAME_AR": "مدرسة شجرة الدر", "NAME_EN": "Shagaret El-Dor School", "TYPE_AR": "مدرسة", "STAGE": "تعليم مدرسي", "STUDENTS": "640", "TEACHERS": "34", "CLASSES": "19", "EST_YEAR": "", "STU_TEACH": "18.8", "LAT": "29.08246", "LON": "31.08967", "OSM_ID": "way/1006062637"}, {"ID": "13", "NAME_AR": "مدرسة الشعب", "NAME_EN": "Al-Shaab School", "TYPE_AR": "مدرسة", "STAGE": "تعليم مدرسي", "STUDENTS": "820", "TEACHERS": "41", "CLASSES": "23", "EST_YEAR": "", "STU_TEACH": "20.0", "LAT": "29.08083", "LON": "31.08935", "OSM_ID": "node/4487356490"}, {"ID": "14", "NAME_AR": "مدرسة هابي هوم", "NAME_EN": "Happy Home School", "TYPE_AR": "مدرسة", "STAGE": "تعليم مدرسي", "STUDENTS": "430", "TEACHERS": "36", "CLASSES": "18", "EST_YEAR": "", "STU_TEACH": "11.9", "LAT": "29.08049", "LON": "31.08801", "OSM_ID": "node/4487410290"}, {"ID": "15", "NAME_AR": "مدرسة الشروق", "NAME_EN": "Al-Shorouk School", "TYPE_AR": "مدرسة", "STAGE": "تعليم مدرسي", "STUDENTS": "560", "TEACHERS": "33", "CLASSES": "17", "EST_YEAR": "", "STU_TEACH": "17.0", "LAT": "29.03116", "LON": "31.11736", "OSM_ID": "node/12463345101"}];
-var colors={'جامعي':'#1f5fa8','ثانوي':'#d9534f','ابتدائي':'#5cb85c','مراحل متعددة':'#f0ad4e','تعليم مدرسي':'#7b5ea7'};
+var colors={'جامعي':'#2f5597','ثانوي':'#c55a11','ابتدائي':'#548235','مراحل متعددة':'#806000','تعليم مدرسي':'#7030a0'};
 var map=L.map('map').setView([29.062,31.103],13);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
 var pts=[];
 data.forEach(function(r){
- var m=L.circleMarker([+r.LAT,+r.LON],{radius:9,color:'#fff',weight:2,fillColor:colors[r.STAGE]||'#333',fillOpacity:.9}).addTo(map);
- m.bindPopup('<b>'+r.NAME_AR+'</b><br>النوع: '+r.TYPE_AR+'<br>المرحلة: '+r.STAGE+'<br>عدد الطلاب تقديري: '+r.STUDENTS+'<br>عدد المعلمين تقديري: '+r.TEACHERS+'<br>عدد الفصول: '+r.CLASSES+'<br>طالب لكل معلم: '+r.STU_TEACH);
+ L.circleMarker([+r.LAT,+r.LON],{radius:8,color:'white',weight:1,fillColor:colors[r.STAGE],fillOpacity:0.9}).addTo(map)
+ .bindPopup('<b>'+r.NAME_AR+'</b><br>النوع: '+r.TYPE_AR+'<br>المرحلة: '+r.STAGE+'<br>الطلاب تقديري: '+r.STUDENTS+'<br>المعلمين تقديري: '+r.TEACHERS+'<br>الفصول: '+r.CLASSES);
  pts.push([+r.LAT,+r.LON]);
 });
-map.fitBounds(pts,{padding:[30,30]});
-var legend=L.control({position:'bottomleft'});
-legend.onAdd=function(){var d=L.DomUtil.create('div','legend');var t='<b>المرحلة</b><br>';for(var k in colors){t+='<span class="dot" style="background:'+colors[k]+'"></span>'+k+'<br>';}d.innerHTML=t;return d;};
-legend.addTo(map);
-</script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script>
-new Chart(document.getElementById('pie'),{type:'pie',data:{labels:['جامعي','تعليم مدرسي','مراحل متعددة','ثانوي','ابتدائي'],datasets:[{data:[8,4,1,1,1],backgroundColor:['#1f5fa8','#7b5ea7','#f0ad4e','#d9534f','#5cb85c']}]},options:{plugins:{legend:{position:'bottom',labels:{font:{family:'Tahoma'}}}}}});
-var sd=data.slice().sort(function(a,b){return b.STUDENTS-a.STUDENTS});
-new Chart(document.getElementById('bars'),{type:'bar',data:{labels:sd.map(function(r){return r.NAME_AR}),datasets:[{label:'طالب (تقديري)',data:sd.map(function(r){return +r.STUDENTS}),backgroundColor:'#1f5fa8'}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{font:{family:'Tahoma'}}},y:{ticks:{font:{family:'Tahoma',size:11}}}}}});
+map.fitBounds(pts,{padding:[25,25]});
+var lg=L.control({position:'bottomleft'});
+lg.onAdd=function(){var d=L.DomUtil.create('div','legend');d.innerHTML='<b>المرحلة</b><br>جامعي<br>ثانوي<br>ابتدائي<br>مراحل متعددة<br>تعليم مدرسي';return d;};
+lg.addTo(map);
+function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}
 </script>
-<script>function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}</script></body></html>
+</body>
+</html>

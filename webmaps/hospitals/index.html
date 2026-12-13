@@ -16,6 +16,31 @@ footer{text-align:center;color:#9aa3ad;padding:18px;font-size:14px}</style></hea
 <div class="wrap">
 <table class="stats"><tr><td><b>13</b>منشأة صحية</td><td><b>1,495</b>سرير (تقديري)</td><td><b>1,085</b>طبيب (تقديري)</td><td><b>1,847</b>تمريض (تقديري)</td></tr></table>
 <div id="map"></div>
+
+<h2 style="color:#ffb199;margin:24px 0 4px">أرقام المنشآت الصحية</h2>
+<p style="margin:0 0 10px;line-height:1.9">الأرقام دي مجمعة من الداتا اللي على الخريطة، وكلها تقديرية للتدريب.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div style="flex:1;min-width:280px;background:#2a2f36;border:1px solid #3a4048;border-radius:4px;padding:14px">
+<h3 style="margin:0 0 10px;font-size:16px">المنشآت حسب القطاع</h3>
+<canvas id="pie" height="240"></canvas></div>
+<div style="flex:2;min-width:320px;background:#2a2f36;border:1px solid #3a4048;border-radius:4px;padding:14px">
+<h3 style="margin:0 0 10px;font-size:16px">عدد الأسرة في كل منشأة (تقديري)</h3>
+<canvas id="bars" height="320"></canvas></div></div>
+
+<h2 style="color:#ffb199;margin:28px 0 4px">المستشفيات على خريطة بني سويف</h2>
+<div class="txt">
+<h3>جمعت البيانات إزاي</h3>
+<p>بدأت بجمع أسماء المستشفيات والمراكز الصحية اللي جوه مدينة بني سويف ومواقعها، وحطيت كل منشأة نقطة على الخريطة اللي فوق. طلعوا 13 منشأة. أرقام الأسرة والأطباء والتمريض تقديرية للتدريب، مش أرقام رسمية من المنشآت.</p>
+<h3>المنشآت الكبيرة فين</h3>
+<p>أكبر منشأتين هما مستشفى الجامعة شمال المدينة والمستشفى العام على الكورنيش، وجنبه مستشفى الصحة النفسية. مستشفى التأمين الصحي ناحية الشرق، وعيادته الشاملة أقرب لوسط المدينة. يعني الكبار مش متجمعين في مكان واحد.</p>
+<h3>الخاص والمراكز</h3>
+<p>المستشفيات الخاصة والمراكز التخصصية أغلبها حوالين وسط المدينة والشوارع الرئيسية، زي الزهراء والهلال الأحمر ومركز الحياة وعيادات آدم الدولي، وفيه مركز عيون ناحية الشمال الغربي. حجمها أصغر، بس عددها أكبر.</p>
+<h3>الأرقام على بعضها</h3>
+<p>المجموع التقديري 1,495 سرير و1,085 طبيب و1,847 من التمريض. من رسم الأعمدة باين إن مستشفى الجامعة والمستشفى العام واخدين النصيب الأكبر من الأسرة، والرسم الدائري بيقسم المنشآت حسب القطاع.</p>
+<h3>آخر كلام</h3>
+<p>الخريطة بتخلي توزيع الخدمة الصحية باين من أول نظرة: فين المنشآت الكبيرة وفين المراكز الصغيرة متجمعة. المواقع والأسماء حقيقية، والأعداد تقديرية للتدريب.</p>
+<p>إعداد: محمد أحمد عطا أحمد</p>
+</div>
 <div class="txt"><p>دي خريطة بأماكن المستشفيات والمراكز الصحية داخل مدينة بني سويف، وحجم النقطة على حسب عدد الأسرة، ولونها على حسب القطاع. دوس على أي نقطة عشان تشوف تفاصيل المنشأة.</p>
 <p>أعداد الأسرة والأطباء والتمريض أرقام تقديرية للتدريب، مش بيانات رسمية من المنشآت.</p>
 <p><a class="btn" href="#" onclick="dl('beni_suef_hospitals.zip');return false;">تحميل الشيب فايل</a> <a class="btn" href="beni_suef_hospitals.csv">تحميل ملف CSV</a></p></div>
@@ -38,4 +63,11 @@ map.fitBounds(pts,{padding:[30,30]});
 var legend=L.control({position:'bottomleft'});
 legend.onAdd=function(){var d=L.DomUtil.create('div','legend');var t='<b>القطاع</b><br>';for(var k in colors){t+='<span class="dot" style="background:'+colors[k]+'"></span>'+k+'<br>';}d.innerHTML=t;return d;};
 legend.addTo(map);
-</script><script>function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+Chart.defaults.color='#dde3ea';
+new Chart(document.getElementById('pie'),{type:'pie',data:{labels:['خاص','غير محدد','حكومي','تأمين صحي','جامعي'],datasets:[{data:[4,4,2,2,1],backgroundColor:['#f39c12','#bdc3c7','#e74c3c','#2ecc71','#3498db']}]},options:{plugins:{legend:{position:'bottom',labels:{font:{family:'Tahoma'}}}}}});
+var sd=data.slice().sort(function(a,b){return b.BEDS-a.BEDS});
+new Chart(document.getElementById('bars'),{type:'bar',data:{labels:sd.map(function(r){return r.NAME_AR}),datasets:[{label:'سرير (تقديري)',data:sd.map(function(r){return +r.BEDS}),backgroundColor:'#e74c3c'}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{font:{family:'Tahoma'}}},y:{ticks:{font:{family:'Tahoma',size:11}}}}}});
+</script>
+<script>function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}</script></body></html>

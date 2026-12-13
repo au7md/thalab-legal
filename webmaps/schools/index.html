@@ -16,6 +16,31 @@ footer{text-align:center;color:#666;padding:16px;font-size:14px}</style></head><
 <div class="wrap">
 <div class="cards"><div class="card"><b>15</b>مؤسسة تعليمية</div><div class="card"><b>49,740</b>طالب (تقديري)</div><div class="card"><b>1,884</b>معلم وعضو هيئة تدريس (تقديري)</div><div class="card"><b>8</b>جامعي / 7 مدارس</div></div>
 <div id="map"></div>
+
+<h2 style="color:#1f5fa8;margin:22px 0 4px">لوحة المعلومات</h2>
+<p style="margin:0 0 10px;line-height:1.9">دي الأرقام مجمعة من نفس الداتا اللي على الخريطة. الأعداد تقديرية للتدريب.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div style="flex:1;min-width:280px;background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:14px">
+<h3 style="margin:0 0 10px;font-size:16px">المؤسسات حسب المرحلة</h3>
+<canvas id="pie" height="240"></canvas></div>
+<div style="flex:2;min-width:320px;background:#fff;border:1px solid #dbe2ea;border-radius:8px;padding:14px">
+<h3 style="margin:0 0 10px;font-size:16px">عدد الطلاب في كل مؤسسة (تقديري)</h3>
+<canvas id="bars" height="340"></canvas></div></div>
+
+<h2 style="color:#1f5fa8;margin:26px 0 4px">التعليم في بني سويف على الخريطة</h2>
+<div class="note">
+<h3>مقدمة</h3>
+<p>جمعت في المشروع ده أماكن 15 مؤسسة تعليمية جوه مدينة بني سويف، 8 جامعية و7 مدارس، وحطيت كل واحدة نقطة على الخريطة اللي فوق. أسماء الأماكن ومواقعها من OpenStreetMap، وأعداد الطلاب والمعلمين أرقام تقديرية حطيتها للتدريب.</p>
+<h3>الكليات متجمعة فين</h3>
+<p>أغلب كليات جامعة بني سويف قريبة من بعض شمال المدينة ناحية الكورنيش: الآداب والتجارة والحقوق والعلوم والإعلام. عشان كده النقط الزرقا باينة متزاحمة في الحتة دي من الخريطة.</p>
+<h3>باقي الجامعي والمدارس</h3>
+<p>جامعة النهضة وكلية التمريض وكلية الدراسات الإسلامية بنات ناحية الجنوب. المدارس بقى منتشرة جوه الأحياء، زي مدارس الدعوة والثانوية العسكرية وطه حسين وشجرة الدر والشعب وهابي هوم والشروق، وده طبيعي لأن كل مدرسة بتخدم المنطقة اللي حواليها.</p>
+<h3>الأرقام</h3>
+<p>المجموع التقديري حوالي 49,740 طالب و1,884 معلم وعضو هيئة تدريس، يعني في حدود 24 طالب لكل معلم في المتوسط. أكبر أعداد طلاب في الكليات، خصوصًا التجارة والحقوق، والمدارس أعدادها أصغر بكتير. الرسمين اللي في لوحة المعلومات موضحين ده.</p>
+<h3>الخاتمة</h3>
+<p>اللي شفته من الخريطة إن التعليم الجامعي متركز في كام منطقة، والمدارس موزعة على الأحياء. لو الأرقام الرسمية بقت متاحة، الداتا تتحدث والخريطة واللوحة يفضلوا شغالين زي ما هما.</p>
+<p>المصادر: أسماء المؤسسات ومواقعها من OpenStreetMap. الأعداد تقديرية للتدريب ومش إحصائيات رسمية.<br>إعداد: أحمد محمد أحمد محمد محمود</p>
+</div>
 <div class="note"><p>الخريطة فيها أماكن عدد من الكليات والمدارس داخل مدينة بني سويف، والنقط ملونة حسب المرحلة. دوس على أي نقطة عشان تشوف بياناتها.</p>
 <p>الأعداد اللي في الخريطة (طلاب ومعلمين وفصول) أرقام تقديرية للتدريب على الشغل، مش إحصائيات رسمية.</p>
 <p><a class="btn" href="#" onclick="dl('beni_suef_schools.zip');return false;">تحميل الداتا (Shapefile)</a> <a class="btn" href="beni_suef_schools.csv">تحميل الداتا (CSV)</a></p></div>
@@ -36,4 +61,10 @@ map.fitBounds(pts,{padding:[30,30]});
 var legend=L.control({position:'bottomleft'});
 legend.onAdd=function(){var d=L.DomUtil.create('div','legend');var t='<b>المرحلة</b><br>';for(var k in colors){t+='<span class="dot" style="background:'+colors[k]+'"></span>'+k+'<br>';}d.innerHTML=t;return d;};
 legend.addTo(map);
-</script><script>function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('pie'),{type:'pie',data:{labels:['جامعي','تعليم مدرسي','مراحل متعددة','ثانوي','ابتدائي'],datasets:[{data:[8,4,1,1,1],backgroundColor:['#1f5fa8','#7b5ea7','#f0ad4e','#d9534f','#5cb85c']}]},options:{plugins:{legend:{position:'bottom',labels:{font:{family:'Tahoma'}}}}}});
+var sd=data.slice().sort(function(a,b){return b.STUDENTS-a.STUDENTS});
+new Chart(document.getElementById('bars'),{type:'bar',data:{labels:sd.map(function(r){return r.NAME_AR}),datasets:[{label:'طالب (تقديري)',data:sd.map(function(r){return +r.STUDENTS}),backgroundColor:'#1f5fa8'}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{font:{family:'Tahoma'}}},y:{ticks:{font:{family:'Tahoma',size:11}}}}}});
+</script>
+<script>function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}</script></body></html>

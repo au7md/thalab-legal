@@ -15,9 +15,10 @@ table.list th{background:#14665a;color:#fff;padding:9px 6px;text-align:right}
 table.list td{padding:8px 6px;border-bottom:1px solid #e3dccb}
 table.list tr:nth-child(even) td{background:#faf7ef}
 #map{height:520px;border:1px solid #cbbfa3}
-.box{background:#fff;border:1px solid #e0d6bd;padding:16px;margin:14px 0}
-.numbers{display:flex;gap:0;flex-wrap:wrap;background:#14665a;color:#fff;margin:14px 0}
-.numbers div{flex:1;min-width:150px;text-align:center;padding:14px 6px;border-left:1px solid #2b7d6f}
+.box{background:#232323;border:1px solid #3a3a3a;padding:16px;margin:14px 0;color:#eee}
+.box h3{color:#f2f2f2}
+.numbers{display:flex;gap:0;flex-wrap:wrap;background:#1b1b1b;color:#fff;margin:14px 0;border:1px solid #3a3a3a}
+.numbers div{flex:1;min-width:150px;text-align:center;padding:14px 6px;border-left:1px solid #3a3a3a}
 .numbers b{display:block;font-size:24px}
 a.dl{color:#14665a;font-weight:bold}
 .legend{background:#fff;padding:8px 12px;line-height:1.9;font-size:14px;border:1px solid #ccc}
@@ -41,7 +42,7 @@ a.dl{color:#14665a;font-weight:bold}
 
 <h2>الخريطة</h2>
 <div id="map"></div>
-<p>لون النقطة على حسب القطاع، وحجمها على حسب عدد الأسرة التقديري. دوس على أي نقطة وهيطلع لك بيانات المنشأة. الخريطة على صورة قمر صناعي عشان الأماكن تبقى واضحة بالنسبة للشوارع والمباني اللي حواليها.</p>
+<p>النقط كلها حمرا، وحجم النقطة على حسب عدد الأسرة التقديري، فالمنشأة الأكبر نقطتها أكبر. دوس على أي نقطة وهيطلع لك بيانات المنشأة. الخريطة على صورة قمر صناعي عشان الأماكن تبقى واضحة بالنسبة للشوارع والمباني اللي حواليها.</p>
 <p>أكبر منشأتين مش جنب بعض: مستشفى الجامعة شمال المدينة، والمستشفى العام على الكورنيش وجنبه مستشفى الصحة النفسية. مستشفى التأمين الصحي ناحية الشرق، وعيادته الشاملة أقرب لوسط المدينة. أما المستشفيات الخاصة والمراكز التخصصية فأغلبها حوالين وسط المدينة والشوارع الرئيسية، زي الزهراء والهلال الأحمر ومركز الحياة وعيادات آدم الدولي، وفيه مركز عيون ناحية الشمال الغربي.</p>
 
 <h2>شوية أرقام</h2>
@@ -63,27 +64,27 @@ a.dl{color:#14665a;font-weight:bold}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var data=[{"ID": "1", "NAME_AR": "مستشفى بني سويف العام", "NAME_EN": "Beni Suef General Hospital", "TYPE_AR": "مستشفى عام", "SECTOR": "حكومي", "BEDS": "315", "DOCTORS": "210", "NURSES": "380", "DEPTS": "18", "LAT": "29.06407", "LON": "31.10316", "OSM_ID": "way/97352998"}, {"ID": "2", "NAME_AR": "مستشفى الجامعة", "NAME_EN": "Beni Suef University Hospital", "TYPE_AR": "مستشفى جامعي", "SECTOR": "جامعي", "BEDS": "450", "DOCTORS": "320", "NURSES": "520", "DEPTS": "22", "LAT": "29.08019", "LON": "31.10536", "OSM_ID": "way/775858333"}, {"ID": "3", "NAME_AR": "مستشفى التأمين الصحي ببني سويف", "NAME_EN": "Health Insurance Hospital Beni Suef", "TYPE_AR": "مستشفى تأمين صحي", "SECTOR": "تأمين صحي", "BEDS": "180", "DOCTORS": "130", "NURSES": "240", "DEPTS": "14", "LAT": "29.07415", "LON": "31.11509", "OSM_ID": "node/4515942490"}, {"ID": "4", "NAME_AR": "عيادة بني سويف الشاملة - التأمين الصحي", "NAME_EN": "Beni Suef Comprehensive Clinic", "TYPE_AR": "عيادة شاملة", "SECTOR": "تأمين صحي", "BEDS": "0", "DOCTORS": "45", "NURSES": "60", "DEPTS": "12", "LAT": "29.07688", "LON": "31.08895", "OSM_ID": "node/13569028101"}, {"ID": "5", "NAME_AR": "مستشفى بني سويف للصحة النفسية وعلاج الإدمان", "NAME_EN": "Beni Suef Mental Health Hospital", "TYPE_AR": "مستشفى تخصصي", "SECTOR": "حكومي", "BEDS": "150", "DOCTORS": "40", "NURSES": "110", "DEPTS": "6", "LAT": "29.06504", "LON": "31.10331", "OSM_ID": "node/13914650873"}, {"ID": "6", "NAME_AR": "مستشفى الدعوة", "NAME_EN": "Al-Daawa Hospital", "TYPE_AR": "مستشفى", "SECTOR": "غير محدد", "BEDS": "90", "DOCTORS": "65", "NURSES": "110", "DEPTS": "10", "LAT": "29.06992", "LON": "31.08565", "OSM_ID": "node/4515942291"}, {"ID": "7", "NAME_AR": "مستشفى الزهراء", "NAME_EN": "Al-Zahraa Hospital", "TYPE_AR": "مستشفى", "SECTOR": "غير محدد", "BEDS": "70", "DOCTORS": "50", "NURSES": "85", "DEPTS": "9", "LAT": "29.07174", "LON": "31.09767", "OSM_ID": "way/772374854"}, {"ID": "8", "NAME_AR": "مركز الرواد التخصصي للعيون", "NAME_EN": "Al-Rowad Eye Center", "TYPE_AR": "مركز عيون تخصصي", "SECTOR": "خاص", "BEDS": "20", "DOCTORS": "25", "NURSES": "35", "DEPTS": "4", "LAT": "29.0814", "LON": "31.07951", "OSM_ID": "node/3966622104"}, {"ID": "9", "NAME_AR": "مستشفى برج الجزيرة", "NAME_EN": "Borg Al-Gazeera Hospital", "TYPE_AR": "مستشفى", "SECTOR": "خاص", "BEDS": "60", "DOCTORS": "45", "NURSES": "75", "DEPTS": "8", "LAT": "29.075824", "LON": "31.105126", "OSM_ID": ""}, {"ID": "10", "NAME_AR": "مستشفى سانت تريز", "NAME_EN": "St. Therese Hospital", "TYPE_AR": "مستشفى", "SECTOR": "خاص", "BEDS": "55", "DOCTORS": "40", "NURSES": "70", "DEPTS": "8", "LAT": "29.075996", "LON": "31.100612", "OSM_ID": ""}, {"ID": "11", "NAME_AR": "مستشفى الهلال الأحمر", "NAME_EN": "Red Crescent Hospital", "TYPE_AR": "مستشفى", "SECTOR": "غير محدد", "BEDS": "65", "DOCTORS": "42", "NURSES": "80", "DEPTS": "9", "LAT": "29.071599", "LON": "31.096834", "OSM_ID": ""}, {"ID": "12", "NAME_AR": "مركز الحياة الطبي المتكامل", "NAME_EN": "Al-Hayat Medical Center", "TYPE_AR": "مركز طبي", "SECTOR": "غير محدد", "BEDS": "35", "DOCTORS": "55", "NURSES": "60", "DEPTS": "11", "LAT": "29.070422", "LON": "31.098161", "OSM_ID": ""}, {"ID": "13", "NAME_AR": "عيادات مستشفى آدم الدولي - فرع بني سويف", "NAME_EN": "Adam International Hospital Clinics", "TYPE_AR": "عيادات تخصصية", "SECTOR": "خاص", "BEDS": "5", "DOCTORS": "18", "NURSES": "22", "DEPTS": "3", "LAT": "29.076471", "LON": "31.096833", "OSM_ID": ""}];
-var colors={'حكومي':'#c0392b','جامعي':'#2471a3','تأمين صحي':'#229954','خاص':'#d68910','غير محدد':'#808b96'};
+var colors={'كل المنشآت':'#d32f2f'};
 var map=L.map('map').setView([29.072,31.098],14);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri World Imagery'}).addTo(map);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap © CARTO'}).addTo(map);
 var pts=[];
 data.forEach(function(r){
- var rad=Math.max(7,Math.min(22,6+Math.sqrt(+r.BEDS)));
- L.circleMarker([+r.LAT,+r.LON],{radius:rad,color:'#fff',weight:2,fillColor:colors[r.SECTOR]||'#fff',fillOpacity:.85}).addTo(map)
+ var rad=Math.max(6,Math.min(26,5+Math.sqrt(+r.BEDS)*1.05));
+ L.circleMarker([+r.LAT,+r.LON],{radius:rad,color:'#fff',weight:2,fillColor:'#d32f2f',fillOpacity:.85}).addTo(map)
  .bindPopup('<b>'+r.NAME_AR+'</b><br>النوع: '+r.TYPE_AR+'<br>القطاع: '+r.SECTOR+'<br>الأسرة تقديري: '+r.BEDS+'<br>الأطباء تقديري: '+r.DOCTORS+'<br>التمريض تقديري: '+r.NURSES+'<br>الأقسام: '+r.DEPTS);
  pts.push([+r.LAT,+r.LON]);
 });
 map.fitBounds(pts,{padding:[30,30]});
 var legend=L.control({position:'bottomleft'});
-legend.onAdd=function(){var d=L.DomUtil.create('div','legend');var t='<b>القطاع</b><br>';for(var k in colors){t+='<span class="dot" style="background:'+colors[k]+'"></span>'+k+'<br>';}d.innerHTML=t;return d;};
+legend.onAdd=function(){var d=L.DomUtil.create('div','legend');var t='<b>حجم النقطة حسب الأسرة</b><br>';for(var k in colors){t+='<span class="dot" style="background:'+colors[k]+'"></span>'+k+'<br>';}d.innerHTML=t;return d;};
 legend.addTo(map);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-new Chart(document.getElementById('col'),{type:'bar',data:{labels:['خاص','غير محدد','حكومي','تأمين صحي','جامعي'],datasets:[{data:[4,4,2,2,1],backgroundColor:['#d68910','#808b96','#c0392b','#229954','#2471a3']}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+new Chart(document.getElementById('col'),{type:'bar',data:{labels:['خاص','غير محدد','حكومي','تأمين صحي','جامعي'],datasets:[{data:[4,4,2,2,1],backgroundColor:['#ef5350','#bdbdbd','#c62828','#66bb6a','#42a5f5']}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1,color:'#ccc'},grid:{color:'#444'}},x:{ticks:{color:'#eee'}}}}});
 var sd=data.slice().sort(function(a,b){return b.BEDS-a.BEDS});
-new Chart(document.getElementById('line'),{type:'line',data:{labels:sd.map(function(r){return r.NAME_AR}),datasets:[{label:'سرير تقديري',data:sd.map(function(r){return +r.BEDS}),borderColor:'#14665a',backgroundColor:'#14665a',tension:.25,fill:false}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true},x:{ticks:{maxRotation:60,minRotation:45,font:{size:10}}}}}});
+new Chart(document.getElementById('line'),{type:'line',data:{labels:sd.map(function(r){return r.NAME_AR}),datasets:[{label:'سرير تقديري',data:sd.map(function(r){return +r.BEDS}),borderColor:'#ef5350',backgroundColor:'#ef5350',tension:.25,fill:false}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{color:'#ccc'},grid:{color:'#444'}},x:{ticks:{maxRotation:60,minRotation:45,font:{size:10},color:'#eee'}}}}});
 </script>
 <script>function dl(n){fetch(n).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([arr],{type:'application/zip'}));a.download=n;a.click();});}</script>
 </body></html>
